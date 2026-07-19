@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon Logistics Calc Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <!-- Background Elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div class="container">
+      <header>
+        <h1>物流测算与利润引擎</h1>
+        <p>Premium Logistics & Margin Engine</p>
+      </header>
+
+      <div class="main-content">
+        <!-- Input Panel -->
+        <div class="glass-panel input-panel">
+          <h2>商品参数配置</h2>
+          <form id="calc-form">
+            <div class="input-group">
+              <label for="purchase_price">采购价格 (¥)</label>
+              <input type="number" id="purchase_price" step="0.01" required placeholder="例如: 15.5">
+            </div>
+            
+            <div class="dimension-group">
+              <div class="input-group">
+                <label for="length">长 (cm)</label>
+                <input type="number" id="length" step="0.1" required placeholder="0.0">
+              </div>
+              <div class="input-group">
+                <label for="width">宽 (cm)</label>
+                <input type="number" id="width" step="0.1" required placeholder="0.0">
+              </div>
+              <div class="input-group">
+                <label for="height">高 (cm)</label>
+                <input type="number" id="height" step="0.1" required placeholder="0.0">
+              </div>
+            </div>
+            
+            <div class="input-group">
+              <label for="actual_weight">实重 (kg)</label>
+              <input type="number" id="actual_weight" step="0.01" required placeholder="例如: 0.5">
+            </div>
+            
+            <button type="submit" class="btn-primary" id="submit-btn">
+              <span>立即测算最优渠道</span>
+              <div class="loader" id="btn-loader" style="display:none;"></div>
+            </button>
+          </form>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="results-container">
+          <!-- Common Details -->
+          <div class="common-details-panel glass-panel" id="common-details" style="display:none;">
+             <h3><span class="icon">📦</span> 物理参数与全局测算</h3>
+             <div class="common-grid">
+               <div class="common-item"><span class="label">6000泡重 (kg):</span> <span class="val" id="val-6000">-</span></div>
+               <div class="common-item"><span class="label">8000泡重 (kg):</span> <span class="val" id="val-8000">-</span></div>
+               <div class="common-item"><span class="label">三边和 (cm):</span> <span class="val" id="val-sum-sides">-</span></div>
+               <div class="common-item"><span class="label">最长边 (cm):</span> <span class="val" id="val-max-side">-</span></div>
+               <div class="common-item"><span class="label">估算申报价值 (¥):</span> <span class="val" id="val-declared">-</span></div>
+               <div class="common-item"><span class="label">预计商业税金 (¥):</span> <span class="val" id="val-tax">-</span></div>
+             </div>
+          </div>
+
+          <!-- Stats Summary -->
+          <div class="stats-summary" id="stats-summary" style="display:none;">
+             <div class="stat-card optimal">
+               <h3>推荐最优渠道</h3>
+               <p id="best-channel" class="stat-value">-</p>
+             </div>
+             <div class="stat-card">
+               <h3>最高利润率</h3>
+               <p id="best-margin" class="stat-value">-</p>
+             </div>
+          </div>
+
+          <!-- Cards List -->
+          <div class="cards-list" id="results-list">
+             <!-- Empty State -->
+             <div class="empty-state">
+                <div class="empty-icon">✨</div>
+                <p>输入参数以获取深度利润测算</p>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

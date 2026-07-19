@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+body {
+  margin: 0;
+  /* 华丽的浅色微渐变背景 */
+  background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 50%, #f1f5f9 100%);
+  min-height: 100vh;
+  font-family: 'Outfit', -apple-system, sans-serif;
+  color: #1e293b;
+}
+
+.app-container {
+  max-width: 1560px;
+  width: 92%;
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+/* 高级毛玻璃面板 (Glassmorphism) */
+.panel {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: 0 10px 40px -10px rgba(79, 70, 229, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
+  margin-bottom: 32px;
+  border: 1px solid rgba(255, 255, 255, 1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.panel:hover {
+  box-shadow: 0 15px 50px -10px rgba(79, 70, 229, 0.12);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.panel-header-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.5px;
+}
+
+.panel-header-title .anticon {
+  color: #4f46e5;
+  font-size: 24px;
+  background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Grid Layouts */
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.config-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.config-item label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* 覆盖 Ant Design 输入框样式 */
+.ant-input-number {
+  border-radius: 10px !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02) !important;
+}
+
+.ant-input-number-focused {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+}
+
+/* Table overrides - 极简透明表格 */
+.ant-table-wrapper .ant-table {
+  background: transparent !important;
+}
+
+.ant-table-thead > tr > th {
+  background: #f2f2f7 !important;
+  color: #1d1d1f !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  border-bottom: 2px solid #d2d2d7 !important;
+  padding: 14px 10px !important;
+  text-align: center !important;
+}
+
+.ant-table-tbody > tr:not(.ant-table-measure-row) > td {
+  padding: 12px 8px !important;
+  border-bottom: 1px solid #e5e5ea !important;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.ant-table-tbody>tr:hover>td {
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Freight Tag & Optimal highlight */
+.freights-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.freight-tag {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.freight-tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.freight-tag.optimal {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  color: #059669;
+  border-color: #6ee7b7;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.15);
+}
+
+.freight-tag.rejected {
+  background: #fef2f2;
+  color: #ef4444;
+  border-color: #fecaca;
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* Profits */
+.profit-high {
+  color: #059669;
+  font-weight: 700;
+  background: #ecfdf5;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.profit-medium {
+  color: #d97706;
+  font-weight: 600;
+  background: #fffbeb;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.profit-low {
+  color: #dc2626;
+  font-weight: 700;
+  background: #fef2f2;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Custom Input */
+.sku-input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #334155;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.sku-input:focus {
+  border-color: #4f46e5;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.sku-input:disabled {
+  background: #f8fafc;
+  color: #94a3b8;
+  cursor: not-allowed;
+  border-color: #e2e8f0;
+  box-shadow: none;
+}
+
+input.sku-input::placeholder {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* 按钮优化 */
+.ant-btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+
+.ant-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4) !important;
+}
+
+/* Modal details */
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.detail-value {
+  font-weight: 600;
+  color: #1e293b;
+}
